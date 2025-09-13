@@ -2,79 +2,425 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello, Deno</title>
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Moranga-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="https://demo-styles.deno.deno.net/fonts/Recursive_Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
+  <meta charset="utf-8" />
+  <title>Buffstreams - Watch Free NFL, NBA, MLB, NHL & UFC Streams (2025)</title>
+  <meta name="description"
+    content="Watch live NFL, NBA, MLB, NHL, Soccer, UFC, and Boxing free in HD on Buffstreams. Access schedules, scores, and streaming guides — no signup needed." />
+  <meta name="keywords"
+    content="Buffstreams, free sports streaming, NFL live, NBA live, MLB live, NHL live, soccer live, UFC, MMA, boxing, live sports online" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <meta name="msvalidate.01" content="AB71A7211002380AAA1753093DC6B42E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://buffstreams-web.space/" />
+  <meta property="og:title" content="Buffstreams - Free Live Sports Streaming 2025" />
+  <meta property="og:description" content="Free HD live sports streaming site — NFL, NBA, MLB, NHL, UFC, Boxing." />
+  <meta property="og:image" content="https://buffstreams-web.space/banner.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Buffstreams - Free Live Sports 2025" />
+  <meta name="twitter:description" content="Watch NFL, NBA, MLB, NHL, UFC & Boxing live for free in HD." />
+  <meta name="twitter:image" content="https://buffstreams-web.space/banner.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    "name": "NFL Live Streaming",
+    "startDate": "2025-09-12T20:00:00-05:00",
+    "endDate": "2025-09-12T23:00:00-05:00",
+    "location": {
+      "@type": "Place",
+      "name": "Online Streaming",
+      "url": "https://buffstreams-web.space/nfl"
+    },
+    "performer": {
+      "@type": "SportsTeam",
+      "name": "NFL Teams"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://buffstreams-web.space/",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
-    img {
-      display: inline-block;
-      vertical-align: middle;
+    :root {
+      --accent: #00e5ff;
+      --bg-dark: #0e0e0e;
+      --bg-card: #181818;
+      --text-light: #eaeaea;
+      --text-muted: #a0a0a0;
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 15, 15, 0.9);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      padding: 25px 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent), #ff4081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 25px;
+    }
+
+    .tip {
+      background: linear-gradient(135deg, #1f1f1f, #141414);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      margin: 25px 0;
+      font-size: 1rem;
+    }
+
+    .m-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 20px 0 40px;
+    }
+
+    .m-list li {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .m-list li span:first-child {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .m-list li:hover {
+      background: #202020;
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    .m-list img.logo {
+      width: 30px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    section {
+      background: var(--bg-card);
+      padding: 30px;
+      border-radius: var(--radius);
+      margin-bottom: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, var(--accent), #ff4081);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    section h3 {
+      font-size: 1.3rem;
+      margin: 15px 0 8px;
+      color: #ff4081;
+    }
+
+    section p,
+    section li {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    section ul {
+      margin-left: 22px;
+      margin-top: 10px;
+    }
+
+    section ul li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      padding: 25px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
   </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlMap = {
+        home: "https://methstreams.wiki/category/6",
+        mlb: "https://methstreams.wiki/category/2",
+        nhl: "https://methstreams.wiki/",
+        nba: "https://methstreams.wiki/category/3",
+        mma_boxing: "https://methstreams.wiki/category/4",
+        cfb: "https://methstreams.wiki/category/9"
+      };
+      document.querySelectorAll(".bntl").forEach((item) => {
+        item.addEventListener("click", () => {
+          const id = item.id;
+          if (urlMap[id]) window.open(urlMap[id], "_blank");
+        });
+      });
+    });
+  </script>
 </head>
 
 <body>
-    <main>
-      <section>
-        <a href="https://deno.com/deploy">
-        </a>
-      <h1>
-        <p>
-          Hello, Deno!
-        </p>
-      </h1>
+  <div class="header">
+    <h1>Buffstreams</h1>
+    <p>Stream NFL, NBA, MLB, NHL, CFB, Soccer, UFC & Boxing live in crystal-clear HD. No signup, no hassle—just sports.
+    </p>
+  </div>
+
+  <div class="container">
+    <div class="tip">💡 Pro Tip: Bookmark Buffstreams (Ctrl + D) for instant sports access!</div>
+
+    <ul class="m-list">
+      <li class="bntl" id="home"><span><img class="logo"
+            src="https://upload.wikimedia.org/wikipedia/en/a/a2/National_Football_League_logo.svg" alt="NFL logo"> NFL
+          Live</span><span>▶</span></li>
+      <li class="bntl" id="cfb"><span><img class="logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/NCAA_logo.svg/150px-NCAA_logo.svg.png"
+            alt="CFB logo"> College Football</span><span>▶</span></li>
+      <li class="bntl" id="nba"><span><img class="logo"
+            src="https://upload.wikimedia.org/wikipedia/en/0/03/National_Basketball_Association_logo.svg"
+            alt="NBA logo"> NBA & NCAA</span><span>▶</span></li>
+      <li class="bntl" id="mlb"><span><img class="logo"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Major_League_Baseball_logo.svg/230px-Major_League_Baseball_logo.svg.png"
+            alt="MLB logo"> MLB Baseball</span><span>▶</span></li>
+      <li class="bntl" id="nhl"><span><img class="logo"
+            src="https://upload.wikimedia.org/wikipedia/en/3/3a/05_NHL_Shield.svg" alt="NHL logo"> NHL
+          Hockey</span><span>▶</span></li>
+      <li class="bntl" id="mma_boxing"><span><img class="logo"
+            src="https://logopond.com/logos/1f8a86c11b5c49c8bb90a218b4a2e3cb.png" alt="Boxing logo"> Boxing &
+          MMA</span><span>▶</span></li>
+    </ul>
+
+    <section id="how-to-watch">
+      <h2>How to Watch Live Sports on Buffstreams (Free Streaming Guide)</h2>
       <p>
-        This little example is being served by <a href="https://deno.com/">Deno</a>.
-        You can run it locally or in porduction on <a href="https://deno.com/deploy">Deno Deploy</a> or other hosting platforms.
+        Watching live sports on <strong>Buffstreams</strong> is fast, simple, and completely free.
+        This popular <em>sports streaming site</em> eliminates the need for cable TV, paid apps, or
+        complicated logins. Fans worldwide use Buffstreams to catch <strong>NFL, NBA, MLB, NHL, UFC,
+          Soccer, Boxing, and College Football</strong> without hassle. The platform works smoothly on
+        laptops, smartphones, and even smart TVs, making it a versatile option for sports lovers.
+      </p>
+
+      <p>
+        In 2025, streaming has become the primary way to enjoy sports online.
+        Instead of waiting for cable providers or subscribing to expensive packages,
+        fans prefer sites like <strong>Buffstreams</strong> because they offer
+        <em>instant access to live matches</em>. Whether it’s the <strong>Super Bowl</strong>,
+        <strong>NBA Finals</strong>, <strong>World Series</strong>, or an international
+        <strong>soccer derby</strong>, Buffstreams makes it possible to watch from anywhere
+        in high definition.
+      </p>
+
+      <h3>Step-by-Step Guide to Watching on Buffstreams</h3>
+      <ol>
+        <li><strong>Open Buffstreams on your device.</strong> No downloads or apps are needed — just a web browser.</li>
+        <li><strong>Select your favorite sport.</strong> Choose from NFL, NBA, MLB, NHL, Soccer, UFC, MMA, and Boxing.
+        </li>
+        <li><strong>Pick a live or upcoming match.</strong> Schedules are updated daily with kick-off times and event
+          details.</li>
+        <li><strong>Choose your stream quality.</strong> Options include 720p, 1080p HD, and sometimes even 4K Ultra HD.
+        </li>
+        <li><strong>Enjoy unlimited free streaming.</strong> No accounts, no signups — just click and watch instantly.
+        </li>
+      </ol>
+
+      <p>
+        This simple process is what makes Buffstreams so popular among fans.
+        Unlike complicated platforms, you don’t need to create accounts, verify emails,
+        or share personal information. Within seconds, you can access
+        <em>live sports streaming for free</em>.
+      </p>
+
+      <h3>Why Buffstreams is Different from Other Sites</h3>
+      <p>
+        Many <strong>sports streaming websites</strong> exist, but Buffstreams stands out
+        because of its reliability and smooth interface. Users often complain about sites
+        filled with endless pop-ups, redirects, and broken links. Buffstreams reduces these
+        issues by offering multiple mirror links and ensuring at least one working
+        stream for every major game or event. For fans who want quick access without
+        distractions, Buffstreams is often the first choice.
+      </p>
+
+      <h3>Sports You Can Watch on Buffstreams</h3>
+      <ul>
+        <li>🏈 <strong>NFL Football:</strong> Every game, including the Super Bowl and playoffs.</li>
+        <li>🏀 <strong>NBA & NCAA Basketball:</strong> Daily NBA games, March Madness, and Finals.</li>
+        <li>⚾ <strong>MLB Baseball:</strong> From opening day to the World Series.</li>
+        <li>🏒 <strong>NHL Hockey:</strong> Regular season and Stanley Cup Playoffs.</li>
+        <li>⚽ <strong>Soccer:</strong> Premier League, La Liga, Champions League, World Cup qualifiers.</li>
+        <li>🥊 <strong>UFC & Boxing:</strong> Fight Night, PPV cards, Bellator, and international boxing.</li>
+        <li>🎓 <strong>College Football:</strong> Rivalry games, bowl season, and CFP playoffs.</li>
+      </ul>
+
+      <h3>Pro Tips for Better Streaming</h3>
+      <p>
+        To get the best experience on Buffstreams, follow a few simple tips:
       </p>
       <ul>
-        <li>Run it locally with<code>deno task dev</code></li>
-        <li>Deploy it to <a href="https://deno.com/deploy">Deno Deploy</a> via the CLI by running<code>deno deploy</code></li>
-        <li>Run it locally and share it publically by running <code>deno deploy --connected</code></li>
+        <li>Use modern browsers like Chrome, Edge, or Firefox for smooth playback.</li>
+        <li>Check multiple mirror links if one stream lags or stops.</li>
+        <li>Adjust the quality to match your internet speed — HD requires stable Wi-Fi.</li>
+        <li>Bookmark Buffstreams for quick access before big games.</li>
+        <li>Consider using a VPN if streams are region-blocked in your country.</li>
       </ul>
-    </section>
-      <hr>
-    <section>
-      <h2>What's next?</h2>
+
+      <h3>Final Thoughts</h3>
       <p>
-        You can clone this example and deploy it to Deno Deploy in just a few clicks
-        <a href="https://app.deno.com/new?clone=https://github.com/denoland/examples&path=hello-world"><img src="https://deno.com/button" alt="Deploy on Deno"/></a>
+        <strong>Buffstreams</strong> is one of the most trusted names in free
+        <em>live sports streaming</em> in 2025. It delivers smooth, high-quality
+        streams for <strong>NFL, NBA, MLB, NHL, Soccer, UFC, and Boxing</strong> without
+        unnecessary barriers. Whether you want to watch a late-night UFC fight, a
+        college football rivalry game, or the NBA Finals, Buffstreams gives you
+        everything in one place. With its simple interface, updated schedules,
+        and fast-loading links, it has become the go-to choice for millions of sports fans.
       </p>
-      <ul>
-        <li>
-          <a href="https://docs.deno.com/examples">More examples in the Deno Docs</a>
-        </li>
-        <li>
-          <a href="https://deno.com/deploy">Deno Deploy Early Access</a>
-        </li>
-      </ul>
+
+      <p>
+        If you want to enjoy <strong>sports online for free</strong>,
+        Buffstreams remains one of the best platforms available.
+        Just open the site, pick your match, and start streaming instantly.
+        No subscriptions, no delays — just pure sports action whenever you need it.
+      </p>
     </section>
-    </main>
-    <hr>
-    <footer>
-      <section>
-      <ul class="flex-btwn">
-        <li>
-          <a href="https://deno.com">BlueSky</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Twitter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">YouTube</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Newsletter</a>
-        </li>
-        <li>
-          <a href="https://deno.com">Deno</a>
-        </li>
-      </ul>
-      </section>
-    </footer>
+
+
+    <section id="supported-sports">
+      <h2>Sports You Can Watch on Buffstreams</h2>
+      <p>
+        Buffstreams is one of the most popular platforms for live sports streaming, giving fans worldwide access
+        to their favorite games and events completely free. From American leagues to global tournaments, Buffstreams
+        covers a wide variety of sports so you never miss the action. Below is a detailed look at the major sports
+        categories available on Buffstreams:
+      </p>
+
+      <h3>🏈 NFL Football</h3>
+      <p>
+        Fans of the National Football League can watch every touchdown, field goal, and Super Bowl moment live on
+        Buffstreams.
+        The platform streams regular season games, playoffs, and the championship, ensuring football lovers enjoy every
+        second.
+      </p>
+
+      <h3>🎓 College Football</h3>
+      <p>
+        NCAA college football is equally exciting, with its rivalries and fresh talent. Buffstreams makes it easy to
+        follow
+        Saturday games, bowl matchups, and major tournaments.
+      </p>
+
+      <h3>🏀 NBA & NCAA Basketball</h3>
+      <p>
+        Basketball fans can stream NBA games, from regular season showdowns to the Finals. Buffstreams also provides
+        coverage
+        of NCAA basketball, including March Madness tournaments that draw millions of viewers worldwide.
+      </p>
+
+      <h3>⚾ MLB Baseball</h3>
+      <p>
+        Whether it’s spring training, regular season, or the World Series, Buffstreams brings every inning of Major
+        League Baseball.
+        Baseball enthusiasts can stay connected to America’s pastime in real-time.
+      </p>
+
+      <h3>🏒 NHL Hockey</h3>
+      <p>
+        For ice hockey fans, Buffstreams streams NHL games throughout the season. From regular matches to the Stanley
+        Cup playoffs,
+        the action is always available live.
+      </p>
+
+      <h3>⚽ Soccer</h3>
+      <p>
+        Buffstreams has global soccer coverage, including the English Premier League, La Liga, UEFA Champions League,
+        and
+        international tournaments like the FIFA World Cup. It’s a go-to choice for football fans around the world.
+      </p>
+
+      <h3>🥊 UFC, MMA & Boxing</h3>
+      <p>
+        Combat sports are also featured, with Buffstreams providing access to UFC fight nights, MMA events, and
+        professional
+        boxing bouts. Fans can watch live streams of their favorite fighters without paying subscription fees.
+      </p>
+
+      <p>
+        With such a broad range of sports coverage, Buffstreams remains a trusted destination for free live streaming
+        across all major leagues and events.
+      </p>
+    </section>
+
+
+    <section id="review">
+      <h2>Buffstreams Review — Best Free Sports Streaming Site (2025)</h2>
+      <p><strong>Buffstreams</strong> has become one of the most visited <em>free sports streaming sites</em> in 2025...
+      </p>
+    </section>
+  </div>
+
+  <footer>© 2025 Buffstreams. All rights reserved.</footer>
 </body>
+
 </html>
